@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>3D Reaction Timer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <div class="ui" id="uiRoot">
+      <header class="header">
+        <div class="brand">
+          <div class="dot"></div>
+          <div>
+            <h1>3D Reaction Timer</h1>
+            <p>
+              Millisecond-accurate reflex test — visuals never affect timing
+            </p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="keys" aria-label="Keyboard shortcuts">
+            <span>Space</span>
+            <span>Enter</span>
+            <span class="hintKey">D</span>
+            <span class="hintKey">F</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div class="hud">
+          <!-- Minimal score panel -->
+          <div id="scorePanel" class="score-panel">
+            <div class="score-3d" id="score3d">
+              <span id="timeValue">—</span><span class="unit">ms</span>
+            </div>
+            <div class="label">REACTION TIME</div>
+          </div>
+
+          <p id="resultMsg" class="result-msg">
+            Press <b>Start</b>, then click/press Space as soon as you see
+            <b>GO</b>.
+          </p>
+
+          <div class="controls">
+            <button id="startBtn" class="btn primary">
+              <span class="btn-top">Start</span>
+            </button>
+
+            <button id="retryBtn" class="btn">
+              <span class="btn-top">Retry</span>
+            </button>
+
+            <button id="resetBtn" class="btn ghost">
+              <span class="btn-top">Reset</span>
+            </button>
+
+            <button id="shareBtn" class="btn ghost">
+              <span class="btn-top">Share</span>
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <div class="select-wrap">
+              <label for="modeSelect">Mode</label>
+              <select id="modeSelect">
+                <option value="human" selected>Human</option>
+                <option value="athlete">Athlete</option>
+                <option value="elite">Elite</option>
+                <option value="chaos">Chaos</option>
+              </select>
+            </div>
+
+            <button
+              id="focusBtn"
+              class="chip"
+              aria-pressed="false"
+              title="Focus Mode (F)"
+            >
+              Focus Mode
+            </button>
+          </div>
+
+          <p class="tip">Tip: Clicking early counts as a false start.</p>
+        </div>
+
+        <aside class="stats">
+          <div class="stats-head">
+            <h3>Session Statistics</h3>
+            <span class="badge" id="qualityBadge">—</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <div class="k">Attempts</div>
+              <div class="v" id="attempts">0</div>
+            </div>
+            <div class="stat">
+              <div class="k">Best</div>
+              <div class="v mono" id="best">—</div>
+            </div>
+            <div class="stat">
+              <div class="k">Average</div>
+              <div class="v mono" id="avg">—</div>
+            </div>
+            <div class="stat">
+              <div class="k">Last</div>
+              <div class="v mono" id="last">—</div>
+            </div>
+          </div>
+
+          <div class="footnote">Typical: 200–300 ms</div>
+        </aside>
+
+        <!-- Debug overlay -->
+        <div id="debug" class="debug hidden" aria-hidden="true">
+          <div class="debug-title">Debug</div>
+          <div class="debug-row"><span>State</span><b id="dbgState">—</b></div>
+          <div class="debug-row"><span>Delay</span><b id="dbgDelay">—</b></div>
+          <div class="debug-row"><span>FPS</span><b id="dbgFps">—</b></div>
+        </div>
+
+        <!-- Toast -->
+        <div
+          id="toast"
+          class="toast hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </main>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
